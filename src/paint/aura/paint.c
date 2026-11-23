@@ -93,20 +93,20 @@ void	paint_aura_fdf_table(t_fdf_table *dst,
 double	aura_custom_andmod(t_double2d x, double z,
 	t_double2d (*complex_func)(t_double2d a))
 {
-	int		modd;
-
-	modd = 2;
 	if (z > 1)
-		modd = z;
+	{
+		x.x *= z;
+		x.y *= z;
+	}
 	if (complex_func != NULL)
 		x = complex_func(x);
 	if (x.x < 0)
 		x.x *= -1;
 	if (x.y < 0)
 		x.y *= -1;
-	if ((int)x.x % modd == 1 && (int)x.y % modd == 1)
+	if ((int)x.x % 2 == 1 && (int)x.y % 2 == 1)
 		return (1);
-	return (z);
+	return (0);
 }
 
 /**
@@ -131,24 +131,13 @@ double	aura_custom_bi(t_double2d x, double z,
 	t_double2d (*complex_func)(t_double2d a))
 {
 	double	distance;
-	int		modd;
-	int		re;
 
-	re = 1;
-	modd = 2;
-	if (z > 1)
-		modd = z;
-	if (z < -1)
-	{
-		modd = -1 * z;
-		re = modd - 1;
-	}
 	if (complex_func != NULL)
 		x = complex_func(x);
 	distance = x.x + x.y;
 	if (aura_custom != NULL)
-		distance = aura_custom(x.x, x.y, 0);
-	if ((int)f_floor(distance) % modd == re)
+		distance = aura_custom(x.x, x.y, z);
+	if ((int)f_floor(distance) % 2 == 1)
 		return (1);
-	return (z);
+	return (0);
 }

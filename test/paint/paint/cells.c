@@ -10,8 +10,8 @@ t_gradient	init_deep_wood()
 
 	dst.cell_channel = GRADIENT_HEIGHT;
 	dst.input_start = 0;
-	dst.input_end = mmaaxx;
-	// dst.input_end = mmaaxx + 100;
+	// dst.input_end = mmaaxx;
+	dst.input_end = mmaaxx + 100;
 	dst.rgba_start.r = 70;
 	dst.rgba_start.g = 75;
 	dst.rgba_start.b = 113;
@@ -50,8 +50,8 @@ t_gradient	init_popart(void)
 	t_gradient	dst;
 
 	dst.cell_channel = GRADIENT_HEIGHT;
-	dst.input_start = mmaaxx;
-	dst.input_end = mmaaxx * 2;
+	dst.input_start = 0;
+	dst.input_end = mmaaxx + 100;
 	dst.rgba_start.r = 255;
 	dst.rgba_start.g = 123;
 	dst.rgba_start.b = 31;
@@ -128,14 +128,16 @@ int	main(void)
 
 	table = create_fdf_table(mmaaxx, mmaaxx, true);
 	table_base = create_fdf_table(mmaaxx, mmaaxx, false);
-	// paint_aura_fdf_table(&table, 1, FDF_HEIGHT, aura_inequality_triangle);
+	paint_aura_fdf_table(&table, 1, FDF_HEIGHT, aura_inequality_triangle);
 	paint_aura_fdf_table(&table, 1, FDF_HEIGHT, aura_pythagoras);
 	// add_fdf_table(&table_base, 7, FDF_HEIGHT);
 	paint_aura_fdf_table(&table_base, 0.03, FDF_HEIGHT, aura_disco_no21);
 	// relu_fdf_table(&table_base, 7, 7, 0);
 	mix_hadamard_fdf_table(&table, &table_base, FDF_HEIGHT);
 	paint_gradient_fdf_table(&table, init_deep_wood(), true);
-	// paint_gradient_fdf_table(&table, init_popart(), true);
+	scale_fdf_table(&table, -1, FDF_HEIGHT);
+	paint_gradient_fdf_table(&table, init_popart(), true);
+	// write_fdf_table(1, &table, FDF_HEIGHT, FDF_FORMAT_DECIMAL_BW);
 	// paint_gradient_fdf_table(&table, init_ztmy_timeleft(), true);
 	// paint_gradient_fdf_table(&table, init_popart(), true);
 	paint_gradient_fdf_table(&table, init_white_noise(), true);
