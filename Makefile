@@ -9,5 +9,3 @@ re:
 	$(MAKE) -C src -f Makefile all
 
 .PHONY: all clean re
-
-# make -f Makefile all

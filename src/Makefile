@@ -1,18 +1,35 @@
-
 # *** variable ***
 
 CC = cc -Wall -Wextra -Werror
 BUFFER_SIZE = 42
-LIB_DIR = ../include/
-LIBRARY = $(LIB_DIR)sunset442pm.a
-SRC_all = $(wildcard */*/*.c)
-OBJ_all = $(patsubst %.c, obj/%.o, $(SRC_all))
+LIB_DIR = ../lib/
+LIBRARY_sun42 = $(LIB_DIR)sun42.a
+SRC_sun42 = $(filter-out $(wildcard visualize/*/*.c), $(wildcard */*/*.c))
+OBJ_sun42 = $(patsubst %.c, obj/%.o, $(SRC_sun42))
+
+LIBRARY_motif42 = $(LIB_DIR)motif42.a
+SRC_motif42 = $(wildcard visualize/motif/*.c) $(wildcard visualize/raster/*.c) $(wildcard utils/*/*.c)
+OBJ_motif42 = $(patsubst %.c, obj/%.o, $(SRC_motif42))
+
+LIBRARY_visualize42 = $(LIB_DIR)sun42_visualize.a
+SRC_visualize42 = $(wildcard */*/*.c)
+OBJ_visualize42 = $(patsubst %.c, obj/%.o, $(SRC_visualize42))
+
+LIBRARY = $(LIBRARY_sun42) $(LIBRARY_motif42) $(LIBRARY_visualize42)
 
 # *** create library ***
 
 all: $(LIBRARY)
 
-$(LIB_DIR)sunset442pm.a: $(OBJ_all)
+$(LIBRARY_sun42): $(OBJ_sun42)
+	@mkdir -p $(@D)
+	ar rcs $@ $^
+
+$(LIBRARY_visualize42): $(OBJ_visualize42)
+	@mkdir -p $(@D)
+	ar rcs $@ $^
+
+$(LIBRARY_motif42): $(OBJ_motif42)
 	@mkdir -p $(@D)
 	ar rcs $@ $^
 
@@ -29,8 +46,9 @@ obj/input/get_next_line/%.o: input/get_next_line/%.c
 clean:
 	rm -r -f lib/
 	rm -r -f obj/
-	rm -f $(LIB_DIR)sunset442pm.a
+	rm -f $(LIBRARY)
 
-# Lol, both Makefile tutorial and Suisei already cover .PHONY
-# https://youtu.be/N029UUlH1Dc?si=8PragRfDm3MzFOBc
-.PHONY: all clean
+re: clean
+	make all
+
+.PHONY: all clean re
