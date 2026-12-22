@@ -342,7 +342,7 @@ This coding library is release as 1st version.
 
 ## Inspiration
 
-This project name as `Sunset at 4.42pm`. It is inspired by 42 Coding School, Graffiti art, ASCII art, Calligraphy art, Figlet, Linear Algebra, and my personal experience with grapheme color synesthesia.
+This project name as `Sunset at 4.42pm`. It is inspired by 42 Coding School, Graffiti art, ASCII art, Calligraphy art, Figlet, and my personal experience with grapheme color synesthesia.
 
 Synesthesia is a perceptual phenomenon that make someone experience consistent experience when sense something e.g. see the color and/or taste the smell of sound, alphabet characters, personality etc. Everyone who have synesthesia experience synesthesia differently, for example Jane might feel that D is blue while Jone feel that D is red etc. Grapheme color synesthesia is the sub category of synesthesia that make a person feel that each written characters have its own color. 
 

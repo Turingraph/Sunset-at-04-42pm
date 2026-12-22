@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "table_private.h"
+#include "table.h"
 
 bool	isvalid_fdf_channel(const t_fdf_table *src,
 	unsigned char **rgbarr, t_fdf_channel channel)

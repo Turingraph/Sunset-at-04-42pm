@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "table_private.h"
+#include "table.h"
 
 /**
  * Get either the minimum or maximum number from src.
@@ -102,6 +102,19 @@ void	relu_fdf_table(t_fdf_table *dst, int min, int max, int expect)
 	}
 }
 
+/**
+ * Convert every negative number in the t_fdf_table into its absolute value.
+ *
+ * time/space: O(n) / O(1)
+ *
+ * status: public api
+ *
+ * @param dst the target t_fdf_table array
+ *
+ * @note INT_MIN is replaced with 0 because its positive value cannot be
+ *  represented by an int.
+ */
+
 void	abs_fdf_table(t_fdf_table *dst)
 {
 	size_t	i;
@@ -120,6 +133,27 @@ void	abs_fdf_table(t_fdf_table *dst)
 	}
 }
 
+/**
+ * Convert the t_fdf_table values into boolean-like values
+ * (includes only -1, 0, and 1), according to the following rules.
+ * 
+ * - x > 0 && only_positive  => x = 1
+ * - x > 0 && !only_positive => x = 1
+ * - x = 0 && only_positive  => x = 0
+ * - x = 0 && !only_positive => x = -1
+ * - x < 0 && only_positive  => x = 0
+ * - x < 0 && !only_positive => x = -1
+ * 
+ * time/space: O(n) / O(1)
+ *
+ * status: public api
+ *
+ * @param dst the target t_fdf_table array
+ * @param only_positive if true, map negative values to 0;
+ *  otherwise, map negative values to -1.
+ *
+ * @note Positive values are mapped to 1, while zero remains unchanged.
+ */
 void	bool_fdf_table(t_fdf_table *dst, bool only_positive)
 {
 	int	minmax;

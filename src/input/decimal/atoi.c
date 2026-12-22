@@ -78,7 +78,8 @@ static long int	f_atolongi(const char *src,
  * @param src the string to convert
  * @param is_int set to false if conversion fails
  * @param base the numeric base used for conversion
- * @param digits maximum number of characters to convert
+ * @param digits maximum number of characters to convert.
+ * If digits is 0, then this function will convert every input character as string.
  *
  * @return converted integer, or -1 if conversion fails or overflows
  */

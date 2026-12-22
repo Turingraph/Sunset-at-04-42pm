@@ -139,7 +139,7 @@ t_fdf_load	parse_ascii(char *line, const char *dict)
 		dst.r = NULL;
 		dst.g = NULL;
 		dst.b = NULL;
-		dst.arr = malloc_talk(sizeof(int) * 1, "parse_ascii\n");
+		dst.arr = malloc_talk(sizeof(int) * 1, "parse_ascii");
 		dst.length = 1;
 		if (dst.arr == NULL)
 			return (create_fdf_load(0, false));

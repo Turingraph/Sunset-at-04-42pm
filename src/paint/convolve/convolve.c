@@ -12,8 +12,21 @@
 
 #include "convolve.h"
 
-// time : O(1)
-// space: O(1)
+/**
+ * Retrieve an FDF height value while clamping coordinates to the table bounds.
+ *
+ * Coordinates outside the source table are replaced with the nearest valid
+ * edge coordinate before accessing the height array.
+ *
+ * time/space: O(1) / O(1)
+ *
+ * status: internal helper
+ *
+ * @param src source FDF table
+ * @param ix horizontal coordinate
+ * @param iy vertical coordinate
+ * @return height value at the clamped coordinates
+ */
 static int	clamped(const t_fdf_table *src, int ix, int iy)
 {
 	if (ix < 0)
@@ -27,18 +40,43 @@ static int	clamped(const t_fdf_table *src, int ix, int iy)
 	return (src->arr[iy * src->col + ix]);
 }
 
-// time : O(1)
-// space: O(1)
+/**
+ * Calculate the array index of a position within a square convolution kernel.
+ *
+ * The kernel center is treated as the origin. The supplied coordinates are
+ * interpreted as offsets from that center.
+ *
+ * time/space: O(1) / O(1)
+ *
+ * status: internal helper
+ *
+ * @param dim kernel dimension
+ * @param col number of columns in the kernel
+ * @param i vertical offset from the kernel center
+ * @param j horizontal offset from the kernel center
+ * @return linear array index corresponding to the specified offset
+ */
 static size_t	get_convolve_index(size_t dim, size_t col, int i, int j)
 {
 	int	y;
 
 	y = (((int)dim) / 2 + i) * ((int)col) + ((int)dim) / 2 + j;
-	return (y);
+	return ((size_t)y);
 }
 
-// time : O(n^2)
-// space: O(n^2)
+/**
+ * Get the neighborhood matrix from the input FDF table src based on the ix and iy position.
+ *
+ * time/space: O(n^2) / O(n^2)
+ *
+ * status: internal helper
+ *
+ * @param src source FDF table
+ * @param dim neighborhood matrix dimension
+ * @param ix horizontal center coordinate in the source table
+ * @param iy vertical center coordinate in the source table
+ * @return allocated matrix or a NULL array on allocation failure
+ */
 static t_matrix	init_src_kernel_int(const t_fdf_table *src,
 	size_t dim, int ix, int iy)
 {
@@ -49,7 +87,7 @@ static t_matrix	init_src_kernel_int(const t_fdf_table *src,
 	dst.col = dim;
 	dst.row = dim;
 	dst.arr = malloc_talk(sizeof(float) * dim * dim,
-			"convolve_fdf_table\n");
+			"convolve_fdf_table");
 	if (dst.arr == NULL)
 		return (dst);
 	i = 0;
@@ -69,8 +107,29 @@ static t_matrix	init_src_kernel_int(const t_fdf_table *src,
 	return (dst);
 }
 
-// time : O(m^2)
-// space: O(m^2)
+/**
+ * Apply a convolution kernel to a single source table element.
+ *
+ * Extracts the source neighborhood centered on the specified index,
+ * then calculates its dot product with the kernel or its average value
+ * when the kernel array is NULL.
+ *
+ * If is_normal is true, the result is normalized according to the kernel
+ * coefficient sum, or averaged when using the default averaging kernel.
+ *
+ * time/space: O(m^2) / O(m^2)
+ *
+ * status: internal helper
+ *
+ * @param src source FDF table
+ * @param index linear index of the element to convolve
+ * @param kernel convolution kernel
+ * @param is_normal whether to normalize the convolution result
+ * @return convolved integer value
+ *
+ * @note Returns 0 if neighborhood allocation fails.
+ *  The allocated neighborhood is freed before returning.
+ */
 static int	convolve_unit(const t_fdf_table *src, size_t index,
 	t_matrix kernel, bool is_normal)
 {
@@ -88,7 +147,7 @@ static int	convolve_unit(const t_fdf_table *src, size_t index,
 	{
 		output = dot_product(src_kernel.arr,
 				kernel.arr, dim * dim);
-		if ((float)f_abs(f_sum(kernel.arr, dim * dim)) < 0.2 && is_normal == true)
+		if ((float)f_abs(f_sum(kernel.arr, dim * dim)) > 0.2 && is_normal == true)
 			output = (int)f_round(
 					(float)output / (float)(f_sum(kernel.arr, dim * dim)));
 	}

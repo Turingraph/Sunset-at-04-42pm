@@ -1,5 +1,17 @@
-#include "table_private.h"
+#include "table.h"
 
+/**
+ * Apply modulo operation to every element of the selected FDF table channel.
+ * Negative modulo values follow the C remainder operator semantics.
+ *
+ * time/space: O(n) / O(1)
+ *
+ * status: public api
+ *
+ * @param dst FDF table to modify
+ * @param mod modulo divisor (must be <= -2 or >= 2)
+ * @param channel channel to modify (height or RGBA)
+ */
 void	mod_fdf_table(t_fdf_table *dst, int mod,
 	t_fdf_channel channel)
 {
@@ -21,6 +33,20 @@ void	mod_fdf_table(t_fdf_table *dst, int mod,
 	}
 }
 
+/**
+ * Clamp every element of the selected FDF table channel to the given interval.
+ * If input_min is greater than input_max, the bounds are swapped.
+ * RGBA channel bounds are restricted to the range [0, 255].
+ *
+ * time/space: O(n) / O(1)
+ *
+ * status: public api
+ *
+ * @param dst FDF table to modify
+ * @param input_min lower interval bound
+ * @param input_max upper interval bound
+ * @param channel channel to clamp (height or RGBA)
+ */
 void	interval_fdf_table(t_fdf_table *dst, int input_min, int input_max,
 	t_fdf_channel channel)
 {
@@ -83,9 +109,9 @@ void	copy_fdf_table_channel(t_fdf_table *dst, t_fdf_table *src,
 		else if (dst_channel == FDF_HEIGHT && src_channel != FDF_HEIGHT)
 			dst->arr[i] = (int)src_rgba[i];
 		else if (dst_channel != FDF_HEIGHT && src_channel == FDF_HEIGHT)
-			dst_rgba[i] = (int)f_interval_int(src->arr[i], 0, 255);
+			dst_rgba[i] = (unsigned char)f_interval_int(src->arr[i], 0, 255);
 		else
-			dst_rgba[i] = (int)src_rgba[i];
+			dst_rgba[i] = src_rgba[i];
 		i += 1;
 	}
 }

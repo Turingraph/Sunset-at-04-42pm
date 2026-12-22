@@ -127,7 +127,7 @@ typedef struct t_fdf_load
  *
  * @param arr dynamic array of loaded FDF data
  * @param length number of t_fdf_load elements currently stored
- * @param capacity number of t_fdf_load elements that can currently
+ * @param capacity maximum number of t_fdf_load elements that can currently
  * be stored in the allocated array
  */
 typedef struct t_fdf_load_arr

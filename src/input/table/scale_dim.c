@@ -10,12 +10,26 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "table_private.h"
+#include "table.h"
 
 // nearest-neighbor scaling by pixel duplication
 
-// time : O(n^2)
-// space: O(1)
+/**
+ * Copy a source RGBA row into a destination row, duplicating each pixel
+ * horizontally by the specified scaling factor.
+ *
+ * time/space: O(n^2) / O(1)
+ *
+ * status: internal helper
+ *
+ * @param src source RGBA channel row
+ * @param dst destination row for duplicated pixels
+ * @param max_col number of source pixels to copy
+ * @param scale_col horizontal scaling factor
+ *
+ * @note Each source pixel is repeated scale_col times in the destination.
+ *  Does nothing if src or dst is NULL.
+ */
 static void	copy_duplicated_row_rgba(const unsigned char *src, unsigned char *dst,
 	size_t max_col, size_t scale_col)
 {
@@ -35,8 +49,22 @@ static void	copy_duplicated_row_rgba(const unsigned char *src, unsigned char *ds
 	}
 }
 
-// time : O(n^2)
-// space: O(1)
+/**
+ * Copy a source integer row into a destination row, duplicating each value
+ * horizontally by the specified scaling factor.
+ *
+ * time/space: O(n^2) / O(1)
+ *
+ * status: internal helper
+ *
+ * @param src source integer row
+ * @param dst destination row for duplicated values
+ * @param max_col number of source values to copy
+ * @param scale_col horizontal scaling factor
+ *
+ * @note Each source value is repeated scale_col times in the destination.
+ *  Does nothing if src or dst is NULL.
+ */
 static void	copy_duplicated_row(const int *src, int *dst,
 	size_t max_col, size_t scale_col)
 {
@@ -64,7 +92,7 @@ static void	copy_duplicated_row(const int *src, int *dst,
  *
  * time/space: O(n^2) / O(n^2)
  *
- * status: public api
+ * status: internal helper
  *
  * @param src source FDF table
  * @param scale_row row scaling factor
@@ -109,7 +137,7 @@ unsigned char	*scale_dim_fdf_table_rgba(const t_fdf_table *src,
  *
  * time/space: O(n^2) / O(n^2)
  *
- * status: public api
+ * status: internal helper
  *
  * @param src source FDF table
  * @param scale_row row scaling factor

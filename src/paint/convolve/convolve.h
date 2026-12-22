@@ -57,8 +57,7 @@ void		destroy_matrix(t_matrix *src);
 t_matrix	create_matrix(size_t row, size_t col, float scale);
 t_matrix	outer_product(const float *vec_v,
 				const float *vec_u, size_t dim);
-bool		isvalid_matrix(const t_matrix *src);
-bool		is_matrix_same_dim(const t_matrix *a, const t_matrix *b);
 float		dot_product(const float *vec_v, const float *vec_u, size_t dim);
+void		add_vector(float *dst, const float *src, size_t dim);
 
 #endif

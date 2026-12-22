@@ -57,14 +57,22 @@ size_t	f_bisearch_count(size_t min_input, size_t max_input)
 }
 
 /**
- * Find the maximum value reached by the Collatz sequence of an input.
- * The sequence is limited to 10000 iterations.
+ * Calculate the maximum value reached during a modified Collatz sequence.
  *
- * time/space: O(s, where s is less than 10000),
- * this is an open problem! / O(1)
+ * Even values are divided by div when div is positive, otherwise by 2.
+ * Odd values are transformed using mul so that the multiplication factor
+ * is always odd, followed by an addition of 1.
+ *
+ * The sequence terminates when x reaches 1 or after 10000 iterations.
+ *
+ * time/space: O(k) / O(1), where k is the number of iterations
  *
  * status: public api
- * 
+ *
+ * @param x initial value of the sequence
+ * @param div divisor used for even values (falls back to 2 if zero)
+ * @param mul multiplication factor used for odd values
+ * @return maximum value encountered during the sequence
  */
 size_t	f_collatz_max(size_t x, size_t div, size_t mul)
 {

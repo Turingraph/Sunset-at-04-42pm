@@ -82,8 +82,6 @@ t_fdf_load_arr	fetch_fdf_load(int fd, t_fdf_format format)
  * @param format the fdf format (with t_fdf_format enum type).
  * 
  * @return loaded data input array as t_fdf_load_arr
- * 
- * @see see: src/input/load/parse.c
  */
 t_fdf_load_arr	debug_fdf_load(const char *file_name, const char *dir,
 		t_fdf_format format)

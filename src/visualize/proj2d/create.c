@@ -91,9 +91,9 @@ static t_fdf_proj2d	fdf_proj2d_malloc(t_fdf_table *src)
 	dst.row = src->row;
 	dst.col = src->col;
 	dst.x = malloc_talk(src->row * src->col * sizeof(float),
-			"create_fdf_proj2d\n");
+			"create_fdf_proj2d");
 	dst.y = malloc_talk(src->row * src->col * sizeof(float),
-			"create_fdf_proj2d\n");
+			"create_fdf_proj2d");
 	if (dst.x == NULL || dst.y == NULL)
 		return (destroy_fdf_proj2d(&dst));
 	return (dst);
@@ -155,7 +155,7 @@ static void	fdf_proj2d_update(const t_fdf_table *src, t_fdf_proj2d *dst,
  * @param scale for normalizing Fdf object. This feature is useful when user apply
  * non-linear map instead of the Parallel projection.
  * @return initialized t_fdf object.
- * @see src/visualize/fdf/projection.c
+ * @see src/visualize/fdf/proj2d.c
  */
 t_fdf_proj2d	create_fdf_proj2d(t_fdf_table *src,
 	t_double2d (*proj2d)(t_double2d a), float scale)

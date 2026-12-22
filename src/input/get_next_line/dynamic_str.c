@@ -9,10 +9,10 @@
  *
  * status: public api
  *
- * @param length number of characters to allocate for the string
+ * @param length number of characters to allocate for the string.
  * @param src string to copy from
  *
- * @return pointer to the copied string, or NULL on failure
+ * @return pointer to the copied string, or NULL on failure or when length == 0.
  */
 char	*clone_str(size_t length, const char *src)
 {
@@ -60,7 +60,7 @@ t_str_dynamic	create_str_dynamic(size_t length)
 	dst.str = NULL;
 	if (length == 0)
 		return (dst);
-	dst.str = clone_str(sizeof(char) * length, NULL);
+	dst.str = clone_str(length, NULL);
 	return (dst);
 }
 

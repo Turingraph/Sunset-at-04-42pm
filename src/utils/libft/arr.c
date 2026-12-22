@@ -55,6 +55,7 @@ void	*malloc_talk(size_t elem_size, const char *comment)
 		{
 			write(1, "Malloc Fail: ", 14);
 			write(1, comment, sstr_length(comment));
+			write(1, "\n", 1);
 		}
 		return (NULL);
 	}

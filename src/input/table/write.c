@@ -10,11 +10,11 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "table_private.h"
+#include "table.h"
 
 // time : O(1)
 // space: O(1)
-void	write_rgba_fdf(int fd, const t_fdf_table *src, size_t index)
+static void	write_rgba_fdf(int fd, const t_fdf_table *src, size_t index)
 {
 	write(fd, ",0x", 3);
 	if (src->r != NULL)
@@ -82,8 +82,25 @@ static void	write_rgba_ascii(unsigned char input,
 	write_ascii(fd, output, dict, is_left);
 }
 
-// time : O(n)
-// space: O(n)
+/**
+ * Write a selected FDF table channel as ASCII characters to a file descriptor.
+ *
+ * Each channel value is mapped to a character using the supplied dictionary.
+ * Height values are written directly, while RGBA values are clamped to the
+ * interval [0, 255] before conversion.
+ *
+ * time/space: O(n) / O(1)
+ *
+ * status: public api
+ *
+ * @param fd output file descriptor
+ * @param src source FDF table
+ * @param channel height or RGBA channel to write
+ * @param dict character dictionary used for ASCII conversion
+ *
+ * @note Characters are aligned according to their column position.
+ *  Does nothing if the selected channel data is unavailable.
+ */
 void	write_fdf_table_custom(int fd, const t_fdf_table *src,
 	t_fdf_channel channel, const char *dict)
 {

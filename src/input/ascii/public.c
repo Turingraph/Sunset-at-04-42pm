@@ -159,8 +159,6 @@ t_fdf_load_arr	fetch_fdf_load_helper(int fd,
  * @param parse_line function used to parse each input line
  * 
  * @return loaded data input array as t_fdf_load_arr
- * 
- * @see see: src/input/load/parse.c
  */
 t_fdf_load_arr	debug_fdf_load_helper(const char *file_name, const char *dir,
 		t_fdf_load (*parse_line)(char *line))

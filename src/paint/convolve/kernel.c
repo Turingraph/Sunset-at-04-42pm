@@ -31,7 +31,7 @@ t_float_arr	kernel_gauss1d(size_t dim, float std)
 	kernel.arr = NULL;
 	kernel.length = 0;
 	arr = malloc_talk(sizeof(float) * dim,
-			"kernel_gauss1d\n");
+			"kernel_gauss1d");
 	if (arr == NULL)
 		return (kernel);
 	i = 0;
@@ -145,7 +145,7 @@ t_float_arr	kernel_edge1d(size_t inner_dim, size_t outer_dim,
 	swap_dim(&inner_dim, &outer_dim);
 	if (mul_overflow_size_t(outer_dim / 2, outer_dim / 2) == false)
 		return (kernel);
-	arr = malloc_talk(sizeof(float) * outer_dim, "kernel_edge1d\n");
+	arr = malloc_talk(sizeof(float) * outer_dim, "kernel_edge1d");
 	if (arr == NULL)
 		return (kernel);
 	i = 0;
@@ -247,6 +247,25 @@ t_matrix	kernel_edge(size_t inner_dim, size_t outer_dim, float input, float kern
 	return (dst);
 }
 
+/**
+ * Create a square cross-shaped convolution kernel.
+ *
+ * Constructs a kernel using the outer product of two 1D kernels.
+ * The inner region of each 1D kernel is filled with 0, while the
+ * remaining elements are filled with 1, producing a cross-shaped
+ * pattern in the resulting 2D kernel.
+ *
+ * Both dimensions are adjusted to odd values with a minimum of 3.
+ * If inner_dim is greater than outer_dim, the dimensions are swapped.
+ *
+ * time/space: O(n^2) / O(n^2)
+ *
+ * status: public api
+ *
+ * @param inner_dim dimension of the inner region
+ * @param outer_dim dimension of the resulting square kernel
+ * @return allocated cross-shaped kernel, or an empty matrix on failure
+ */
 t_matrix	kernel_cross(size_t inner_dim, size_t outer_dim)
 {
 	t_float_arr	vec_v;
@@ -267,6 +286,28 @@ t_matrix	kernel_cross(size_t inner_dim, size_t outer_dim)
 	return (dst);
 }
 
+/**
+ * Create a square convolution kernel for counting neighboring elements.
+ *
+ * Initializes the kernel with 1 outside the centered inner region.
+ * The inner region is excluded from neighbor counting by containing
+ * 0 values.
+ *
+ * Both dimensions are adjusted to odd values with a minimum of 3.
+ * If inner_dim is greater than outer_dim, the dimensions are swapped.
+ *
+ * time/space: O(n^2) / O(n^2)
+ *
+ * status: public api
+ *
+ * @param inner_dim dimension of the excluded inner region
+ * @param outer_dim dimension of the resulting square kernel
+ * @return allocated neighbor-counting kernel, or an empty matrix
+ *  on failure
+ *
+ * @note The resulting kernel can be used to count active elements
+ *  surrounding a centered region through convolution.
+ */
 t_matrix	kernel_count_neighbors(size_t inner_dim, size_t outer_dim)
 {
 	float		*arr;
@@ -282,7 +323,7 @@ t_matrix	kernel_count_neighbors(size_t inner_dim, size_t outer_dim)
 	if (mul_overflow_size_t(outer_dim, outer_dim) == false)
 		return (dst);
 	arr = malloc_talk(sizeof(float) * outer_dim * outer_dim,
-			"kernel_count_neighbors\n");
+			"kernel_count_neighbors");
 	if (arr == NULL)
 		return (dst);
 	index_left = outer_dim / 2 - inner_dim / 2;
