@@ -44,7 +44,7 @@ obj/input/get_next_line/%.o: input/get_next_line/%.c
 # *** clean ***
 # https://askubuntu.com/questions/802996/how-to-remove-directory-with-all-of-its-contents
 clean:
-	rm -r -f lib/
+	rm -r -f ../lib/
 	rm -r -f obj/
 	rm -f $(LIBRARY)
 
