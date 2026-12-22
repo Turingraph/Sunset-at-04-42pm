@@ -171,7 +171,7 @@ static int	convolve_unit(const t_fdf_table *src, size_t index,
  *
  * time/space: O(n * m^2) / O(n)
  * 
- * status: public api (unchecked)
+ * status: public api
  *
  * @param src source FDF table
  * @param kernel square convolution kernel.

@@ -26,8 +26,6 @@ typedef struct t_float2d
  * geometry or FDF data is rendered. thickness controls the size of the
  * rendered primitive where applicable.
  * 
- * status: internal helper
- * 
  * @param color 32-bit drawing color
  * @param thickness size parameter used by the selected rendering shape2d
  */
@@ -65,8 +63,6 @@ typedef enum t_shape2d
  * significant byte and alpha as the least significant byte.
  *
  * time/space: O(1) / O(1)
- *
- * status: public api
  *
  * @param r red channel value
  * @param g green channel value
@@ -129,6 +125,27 @@ typedef struct t_motif_arr
 	size_t	length;
 }	t_motif_arr;
 
+/**
+ * Display a motif as a tiled 2D composition in an MLX window.
+ *
+ * Creates a 1920x1080 static MLX window, initializes the rendering image and tile
+ * format, fills the image with the requested motif, and keeps the window
+ * open until the MLX loop terminates.
+ *
+ * The motif coordinates are interpreted by the motif rendering system and
+ * repeated according to the requested tile resolution.
+ *
+ * The caller retains ownership of the supplied motif array.
+ *
+ * time/space: O(n) / O(n)
+ *
+ * @param src motif array to render (as Islamic Art,
+ * Kusama art, Piet Mondrian inspired art etc.)
+ * @param background_color background colour of the rendered composition
+ * @param resolution tile subdivision resolution (equal to or less than 10).
+ * If the resolution more than 10, then resolution equal to 10, given that 1920 < 2^n when 10 < n
+ * If the resolution is equal to 0, then there will be only 1 tile, given that 1 = 2^0.
+ */
 void	view_motif(t_motif_arr *src,
 			int32_t background_color, size_t resolution);
 

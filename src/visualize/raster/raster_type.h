@@ -39,7 +39,7 @@ typedef struct t_line
  * geometry or FDF data is rendered. thickness controls the size of the
  * rendered primitive where applicable.
  * 
- * status: internal helper
+ * status: public api
  * 
  * @param color 32-bit drawing color
  * @param thickness size parameter used by the selected rendering shape2d

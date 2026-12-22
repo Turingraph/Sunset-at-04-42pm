@@ -36,8 +36,6 @@ typedef enum t_shape2d
  *
  * time/space: O(1) / O(1)
  *
- * status: public api
- *
  * @param r red channel value
  * @param g green channel value
  * @param b blue channel value
@@ -108,8 +106,6 @@ typedef struct t_fdf_proj2d
  *
  * time/space: O(1) /  O(1)
  *
- * status: public api
- *
  * @param src FDF object to release
  */
 t_fdf_proj2d	destroy_fdf_proj2d(t_fdf_proj2d *src);
@@ -131,8 +127,6 @@ t_fdf_proj2d	destroy_fdf_proj2d(t_fdf_proj2d *src);
  * quaternion rotation, 3D collision detection etc. but not now for the sake of development simplicity.
  * 
  * time/space: O(n) / O(n)
- *
- * status: public api
  *
  * @param src source table containing the FDF data
  * @param proj2d the functional pointer for define the projection of
@@ -159,8 +153,6 @@ t_fdf_proj2d	create_fdf_proj2d(t_fdf_table *src,
  * - y' = 0.5 * vec2d.x + 0.5 * vec2d.y
  * 
  * time/space: O(1) / O(1)
- *
- * status: public api
  * 
  * @param x x-coordinate of the 3D point
  * @param y y-coordinate of the 3D point
@@ -182,8 +174,6 @@ t_double2d	proj2d_isometric(t_double2d vec2d);
  * - y' = 0.707 * vec2d.x + 0.707 * vec2d.y
  * 
  * time/space: O(1) / O(1)
- *
- * status: public api
  * 
  * @param x x-coordinate of the 3D point
  * @param y y-coordinate of the 3D point
@@ -205,8 +195,6 @@ t_double2d	proj2d_military(t_double2d vec2d);
  * - y' = 0.707 * vec2d.y
  * 
  * time/space: O(1) / O(1)
- *
- * status: public api
  * 
  * @param x x-coordinate of the 3D point
  * @param y y-coordinate of the 3D point
@@ -227,8 +215,6 @@ t_double2d	proj2d_cabinet(t_double2d vec2d);
  * - y' = vec2d.y
  * 
  * time/space: O(1) / O(1)
- *
- * status: public api
  * 
  * @param x x-coordinate of the 3D point
  * @param y y-coordinate of the 3D point
@@ -243,8 +229,6 @@ t_double2d	proj2d_orthogonal(t_double2d vec2d);
  * Modifies the vector in place. Does nothing if the vector is NULL.
  *
  * time/space: O(n) / O(1)
- *
- * status: public api
  *
  * @param update_v vector to modify
  * @param scale scalar multiplication factor
@@ -262,8 +246,6 @@ void	scale_vector(float *update_v, float scale, size_t dim);
  * invalid.
  *
  * time/space: O(n) / O(1), where n = row * col
- *
- * status: public api
  *
  * @param dst FDF projection to modify
  * @param scale_x horizontal scaling factor

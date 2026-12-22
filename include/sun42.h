@@ -107,8 +107,6 @@ t_double2d	complex_power(t_double2d a, size_t power);
  *
  * time/space: O(log(n)) / O(1)
  *
- * status: public api
- *
  * @param min_input target value to search for
  * @param max_input upper bound of the search range
  * @return number of binary-search iterations
@@ -126,8 +124,6 @@ size_t		f_bisearch_count(size_t min_input, size_t max_input);
  *
  * time/space: O(k) / O(1), where k is the number of iterations
  *
- * status: public api
- *
  * @param x initial value of the sequence
  * @param div divisor used for even values (falls back to 2 if zero)
  * @param mul multiplication factor used for odd values
@@ -137,9 +133,7 @@ size_t		f_collatz_max(size_t x, size_t div, size_t mul);
 
 /**
  * compute normal distribution bell curve function.
- * 
- * status: public api
- * 
+ *
  * @param std standard deviation
  * @param means average score
  * @param x x value
@@ -148,9 +142,7 @@ double	f_normal(double std, double means, double x);
 
 /**
  * compute the standard deviation of the given dataset from the input array.
- * 
- * status: public api
- * 
+ *
  * @param vec_v array
  * @param dim the length of the array
  */
@@ -171,8 +163,6 @@ double		f_exp(double x);
  * Free and reset the t_fdf_table array
  *
  * time/space: O(1) / O(1)
- * 
- * status: public api
  *
  * @param src the target t_fdf_table array
  */
@@ -182,8 +172,6 @@ void	destroy_fdf_table(t_fdf_table *src);
  * Define t_fdf_table as array with only 0.
  *
  * time/space: O(n) / O(n)
- * 
- * status: public api
  *
  * @param row row of the target table (corresponding to y position)
  * @param col row of the target table (corresponding to x position)
@@ -198,8 +186,6 @@ t_fdf_table	create_fdf_table(size_t row, size_t col, bool is_rgba);
  * Load target file as t_fdf_table 5 rgba and height integer array data.
  *
  * time/space: O(n) / O(n)
- *
- * status: public api
  * 
  * @param file_name the input file
  * @param format the input format (with type t_fdf_format).
@@ -216,8 +202,6 @@ t_fdf_table	load_fdf_table(const char *file_name,
  *
  * time/space: O(n) / O(1)
  *
- * status: public api
- *
  * @param dst FDF table to modify
  * @param mod modulo divisor (must be <= -2 or >= 2)
  * @param channel channel to modify (height or RGBA)
@@ -231,8 +215,6 @@ void	mod_fdf_table(t_fdf_table *dst, int mod,
  * RGBA channel bounds are restricted to the range [0, 255].
  *
  * time/space: O(n) / O(1)
- *
- * status: public api
  *
  * @param dst FDF table to modify
  * @param input_min lower interval bound
@@ -249,8 +231,6 @@ void	interval_fdf_table(t_fdf_table *dst, int input_min, int input_max,
  *
  * time/space: O(n) / O(1)
  *
- * status: public api
- *
  * @param dst FDF table to modify
  * @param src source FDF table (It isn't const, because the dst and src can be the same fdf table).
  * @param dst_channel channel to copy
@@ -263,8 +243,6 @@ void	copy_fdf_table_channel(t_fdf_table *dst, t_fdf_table *src,
  * Get either the minimum or maximum number from src.
  *
  * time/space: O(n) / O(1)
- * 
- * status: public api
  *
  * @param src the input t_fdf_table array
  * @param is_max if is_max == true, then return maximum number, 
@@ -280,8 +258,6 @@ int	fdf_table_minmax(const t_fdf_table *src,
  * Adding some number, such that every number in t_fdf_table become positive.
  *
  * time/space: O(n) / O(1)
- * 
- * status: public api
  *
  * @param dst the input t_fdf_table array
  */
@@ -292,8 +268,6 @@ void	positive_fdf_table(t_fdf_table *dst);
  *  and maximum target number equal to the expected number
  *
  * time/space: O(n) / O(1)
- * 
- * status: public api
  *
  * @param dst the input t_fdf_table array
  * @param min the minimum target number
@@ -307,8 +281,6 @@ void	relu_fdf_table(t_fdf_table *dst, int min, int max, int expect);
  *
  * time/space: O(n^4)
  *
- * status: public api
- *
  * @param src source FDF table
  * @param scale_row row scaling factor
  * @param scale_col column scaling factor
@@ -321,8 +293,6 @@ t_fdf_table	scale_dim_fdf_table(const t_fdf_table *src,
  * Multiply each selected FDF channel by scale.
  *
  * time/space: O(n) / O(1)
- *
- * status: public api
  * 
  * @param dst FDF table to modify
  * @param scale multiplication factor
@@ -335,8 +305,6 @@ void	scale_fdf_table(t_fdf_table *dst, float scale,
  * Add input to each value in the selected FDF channel.
  *
  * time/space: O(n) / O(1)
- *
- * status: public api
  * 
  * @param dst FDF table to modify
  * @param input value to add
@@ -349,8 +317,6 @@ void	add_fdf_table(t_fdf_table *dst, int input, t_fdf_channel channel);
  * dst and src should have the same numbers of row times column.
  *
  * time/space: O(n) / O(1)
- * 
- * status: public api
  *
  * @param dst FDF table to modify
  * @param src source FDF table
@@ -364,8 +330,6 @@ void	mix_add_fdf_table(t_fdf_table *dst,
  * dst and src should have the same numbers of row times column.
  *
  * time/space: O(n) / O(1)
- *
- * status: public api
  *
  * @param dst FDF table to modify
  * @param src source FDF table
@@ -383,8 +347,6 @@ void	mix_hadamard_fdf_table(t_fdf_table *dst,
  *
  * time/space: O(n) / O(1)
  *
- * status: public api
- *
  * @param fd output file descriptor
  * @param src source FDF table
  * @param channel height or RGBA channel to write
@@ -400,8 +362,6 @@ void	write_fdf_table_custom(int fd, const t_fdf_table *src,
  * Write an FDF table to a file descriptor.
  *
  * time/space: O(n) / O(1)
- *
- * status: public api
  *
  * @param fd output file descriptor
  * @param src source FDF table
@@ -435,8 +395,6 @@ typedef struct t_float_arr
  *
  * time/space: O(1) / O(1)
  *
- * status: public api
- *
  * @param src matrix to destroy
  */
 void	destroy_matrix(t_matrix *src);
@@ -449,8 +407,6 @@ void	destroy_matrix(t_matrix *src);
  * requested dimensions are invalid.
  *
  * time/space: O(n) / O(n), where n = row * col
- *
- * status: public api
  *
  * @param row number of matrix rows
  * @param col number of matrix columns
@@ -470,8 +426,6 @@ t_matrix	create_matrix(size_t row, size_t col, float scale);
  *
  * time/space: O(n^2) / O(n^2), where n = dim
  *
- * status: public api
- *
  * @param vec_v first input vector
  * @param vec_u second input vector
  * @param dim dimension of both input vectors
@@ -486,8 +440,6 @@ t_matrix	outer_product(const float *vec_v,
  * Returns 0 if either input vector is NULL.
  *
  * time/space: O(n) / O(1)
- *
- * status: public api
  *
  * @param vec_v first input vector
  * @param vec_u second input vector
@@ -504,8 +456,6 @@ float	dot_product(const float *vec_v, const float *vec_u, size_t dim);
  *
  * time/space: O(n) / O(1)
  *
- * status: public api
- *
  * @param dst destination vector to modify
  * @param src source vector to add
  * @param dim number of elements in both vectors
@@ -516,8 +466,6 @@ void	add_vector(float *dst, const float *src, size_t dim);
  * Create a 1D Gaussian Blur kernel.
  *
  * time/space: O(n) / O(n)
- *
- * status: public api
  *
  * @param dim the dimension of the kernel.
  * @param std standard deviation arguments.
@@ -530,8 +478,6 @@ t_float_arr	kernel_gauss1d(size_t dim, float std);
  * Create a 2D Blur Gaussian kernel from two 1D Gaussian kernels.
  *
  * time/space: O(n^2) / O(n^2)
- *
- * status: public api
  *
  * @param dim half the kernel width. If dim is less than 1,
  * then the return output will have dimension equal to 3.
@@ -553,8 +499,6 @@ t_matrix	kernel_gauss(size_t dim, float std_1, float std_2);
  * 
  * time/space: O(n) / O(n)
  *
- * status: public api
- *
  * @param inner_dim dimension of the inner region.
  * @param outer_dim dimension of the resulting kernel.
  * @param inner_num value utilized by the inner region.
@@ -570,9 +514,7 @@ t_float_arr	kernel_edge1d(size_t inner_dim, size_t outer_dim,
  * If inner_dim is greater than outer_dim, the dimensions are swapped.
  * 
  * time/space: O(n^2) / O(n^2)
- * 
- * status: public api
- * 
+ *
  * @param inner_dim dimension of the inner region.
  * @param outer_dim dimension of the resulting square kernel.
  * @param input value utilized by the inner region.
@@ -596,8 +538,6 @@ t_matrix	kernel_edge(size_t inner_dim, size_t outer_dim, float input, float kern
  *
  * time/space: O(n^2) / O(n^2)
  *
- * status: public api
- *
  * @param inner_dim dimension of the inner region
  * @param outer_dim dimension of the resulting square kernel
  * @return allocated cross-shaped kernel, or an empty matrix on failure
@@ -615,8 +555,6 @@ t_matrix	kernel_cross(size_t inner_dim, size_t outer_dim);
  * If inner_dim is greater than outer_dim, the dimensions are swapped.
  *
  * time/space: O(n^2) / O(n^2)
- *
- * status: public api
  *
  * @param inner_dim dimension of the excluded inner region
  * @param outer_dim dimension of the resulting square kernel
@@ -639,8 +577,6 @@ t_matrix	kernel_count_neighbors(size_t inner_dim, size_t outer_dim);
  *
  * time/space: O(n * m^2) / O(n)
  * 
- * status: public api (unchecked)
- *
  * @param src source FDF table
  * @param kernel square convolution kernel.
  * If the kernel.arr is NULL but kernel dimension is valid, than the kernel is averaging blur kernel.
@@ -661,8 +597,6 @@ t_fdf_table	convolve_fdf_table(const t_fdf_table *src, t_matrix kernel, bool is_
  *
  * time/space: O(n * m^2) / O(n)
  *
- * status: public api
- *
  * @param src source FDF table
  * @param kernel convolution kernel
  * @param only_positive if true, map negative values to 0;
@@ -679,8 +613,6 @@ t_fdf_table	convolve_bool_fdf_table(const t_fdf_table *src,
  * within the dim x dim square area. Return the output as FDF table.
  *
  * time/space: O(n * m^2) / O(n + m^2)
- *
- * status: public api
  *
  * @param src source FDF table
  * @param dim neighborhood kernel dimension
@@ -715,8 +647,6 @@ t_fdf_table	count_neighbors_fdf_table(const t_fdf_table *src, size_t dim);
  * rules_survive determines whether an active cell remains active.
  *
  * time/space: O(n * m^2) / O(n + m^2)
- *
- * status: public api
  *
  * @param src source FDF table representing the current generation
  * @param dim neighborhood kernel dimension (3, 5, 7, etc.)
@@ -782,8 +712,6 @@ typedef struct t_gradient
  *
  * time/space: O(n) / O(1)
  *
- * status: public api
- *
  * @param dst FDF table to modify
  * @param gradient_input gradient definition
  * @param is_overwrite if true, then replace existing colors instead of blending the color.
@@ -816,8 +744,6 @@ void	paint_gradient_fdf_table(t_fdf_table *dst,
  * Calculate |x * y * z|^(1/2)
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_root2(double x, double y, double z);
 
@@ -825,8 +751,6 @@ double	aura_root2(double x, double y, double z);
  * Calculate |x * y * z|^(1/3)
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_root3(double x, double y, double z);
 
@@ -834,8 +758,6 @@ double	aura_root3(double x, double y, double z);
  * Calculate |x + y + z|
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_addsub(double x, double y, double z);
 
@@ -843,8 +765,6 @@ double	aura_addsub(double x, double y, double z);
  * Calculate x^z + y^z - floor((x^z + y^z)^(1/z))
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_fermat(double x, double y, double z);
 
@@ -857,8 +777,6 @@ double	aura_fractal_no3(double x, double y, double z);
  * Calculate |x| + |y| + |z| - |x + y + z|
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_inequality_triangle(double x, double y, double z);
 
@@ -866,8 +784,6 @@ double	aura_inequality_triangle(double x, double y, double z);
  * Calculate (x + y + z) / 3 - (xyz)^(1/3)
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_inequality_amgm(double x, double y, double z);
 
@@ -875,8 +791,6 @@ double	aura_inequality_amgm(double x, double y, double z);
  * Calculate the x^2 + y^2 + z^2 - (x + y + z)^2
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_inequality_cauchy(double x, double y, double z);
 double	aura_inequality_addmul(double x, double y, double z);
@@ -890,8 +804,6 @@ double	aura_disco_no3(double x, double y, double z);
 * Calculate (x^2 + y^2 + z^2)^(1/2)
 * 
 * time/space: O(1) / O(1)
-* 
-* status: public api
 */
 double	aura_pythagoras(double x, double y, double z);
 
@@ -899,8 +811,6 @@ double	aura_pythagoras(double x, double y, double z);
  * Return max(x, y, z)
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_max(double x, double y, double z);
 
@@ -908,8 +818,6 @@ double	aura_max(double x, double y, double z);
  * Calculate min(x, y, z)
  * 
  * time/space: O(1) / O(1)
- * 
- * status: public api
  */
 double	aura_min(double x, double y, double z);
 
@@ -923,9 +831,7 @@ t_double2d	complex_x3(t_double2d a);
  * of the default complex-plane distance.
  * 
  * time/space: O(n) + O(aura) / O(1)
- * 
- * status: public api
- * 
+ *
  * @param dst destination FDF table to paint
  * @param channel FDF channel to paint
  * @param zoom Zoom level
@@ -945,8 +851,6 @@ void	paint_aura_fdf_table(t_fdf_table *dst,
  *
  * time/space: O(1) / O(1)
  *
- * status: public api
- *
  * @param x complex number input
  * @param scale scaling x
  * @param complex_func optional complex function applied to the cell
@@ -963,8 +867,6 @@ double	aura_custom_andmod(t_double2d x, double z,
  * If complex_func is not NULL, then complex_func is identity function.
  *
  * time/space: O(1) / O(1)
- *
- * status: public api
  *
  * @param dst FDF table to check
  * @param index index of the cell to check

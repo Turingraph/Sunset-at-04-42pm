@@ -1,7 +1,12 @@
 # *** variable ***
 
 CC = cc -Wall -Wextra -Werror
-BUFFER_SIZE = 42
+BUFFER_SIZE ?= 42
+SUNSET_WINDOW_WIDTH ?= 1920
+SUNSET_WINDOW_HEIGHT ?= 1080
+WINDOW_CFLAGS = -D SUNSET_WINDOW_WIDTH=$(SUNSET_WINDOW_WIDTH) \
+                -D SUNSET_WINDOW_HEIGHT=$(SUNSET_WINDOW_HEIGHT)
+
 LIB_DIR = ../lib/
 LIBRARY_sun42 = $(LIB_DIR)sun42.a
 SRC_sun42 = $(filter-out $(wildcard visualize/*/*.c), $(wildcard */*/*.c))
@@ -40,6 +45,14 @@ obj/%.o: %.c
 obj/input/get_next_line/%.o: input/get_next_line/%.c
 	@mkdir -p $(@D)
 	$(CC) -D BUFFER_SIZE=$(BUFFER_SIZE) -c $< -o $@
+
+obj/visualize/motif/%.o: visualize/motif/%.c 
+	@mkdir -p $(@D)
+	$(CC) $(WINDOW_CFLAGS) -c $< -o $@
+
+obj/visualize/window/%.o: visualize/window/%.c 
+	@mkdir -p $(@D)
+	$(CC) $(WINDOW_CFLAGS) -c $< -o $@
 
 # *** clean ***
 # https://askubuntu.com/questions/802996/how-to-remove-directory-with-all-of-its-contents
