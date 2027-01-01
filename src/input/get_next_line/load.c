@@ -43,7 +43,7 @@ int	debug_load_file(const char *file_name,
 /**
  * Open a file
  *
- * time/space: O(n) / O(n)
+ * time/space: O(1) / O(1)
  *
  * status: public api
  *

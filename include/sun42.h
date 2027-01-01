@@ -156,6 +156,126 @@ double		f_cos(double x);
 double		f_exp(double x);
 
 /* ************************************************************************** */
+/* src/input/get_next_line/get_next_line.h */
+/* ************************************************************************** */
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
+typedef struct t_str_dynamic
+{
+	size_t	length;
+	size_t	capacity;
+	char	*str;
+}	t_str_dynamic;
+
+typedef enum t_file_mode
+{
+	FILE_READ = O_RDONLY,
+	FILE_WRITE = O_WRONLY | O_CREAT | O_TRUNC,
+}	t_file_mode;
+
+/**
+ * Open a file
+ *
+ * time/space: O(1) / O(1)
+ *
+ * @param file_name name or path of the file to open
+ * @param file_mode file access mode
+ *
+ * @return file descriptor on success, or -1 when file_name is NULL
+ */
+int	load_file(const char *file_name, t_file_mode file_mode);
+
+/* ************************************************************************** */
+/* src/input/ascii/ascii.h */
+/* ************************************************************************** */
+
+# ifndef DICT_ASCII_LENGTH
+#  define DICT_ASCII_LENGTH 80
+# endif
+
+# ifndef DICT_ASCII_A
+#  define DICT_ASCII_A " `'.,:_-;~!^\"\\|)rvcilj+xnzt>=]*?}17JTC23%Yoyhk4$5IF&XVUGZEwemqdgPKO980DQRHNB#WM@"
+# endif
+
+# ifndef DICT_ASCII_B
+#  define DICT_ASCII_B " .'`^\",:;Il!i>~+_-?]}1)|\\tjrxnvcz=7T23y45FXYUJCQ0OZmwqdkhoVGEegP*#MW&8%K9DRHNB@$"
+# endif
+
+# ifndef DICT_ASCII_C
+#  define DICT_ASCII_C " `.-~'\":_,^=;>+!rc*\\z?TvJ7)|FiC}I31tlneoZ5Yxjy]2EwqkPh9d4VOGUKXHm8RD#$Bg0MNWQ%&@"
+# endif
+
+/**
+ * Defines the writing mode used when serializing FDF data as fdf file as text
+ * file with decimal numbers.
+ *
+ * - FDF_FORMAT_DECIMAL_BW writes only the height value of each FDF cell.
+ *
+ * - FDF_FORMAT_DECIMAL_RGBA writes the height value together with a full RGBA color.
+ * 
+ * - FDF_FORMAT_ASCII_A writes only the value of each FDF cell according to the 1st ASCII method as ASCII art.
+ *
+ * - FDF_FORMAT_ASCII_B writes only the value of each FDF cell according to the 2nd ASCII method as ASCII art.
+ * 
+ * - FDF_FORMAT_ASCII_C writes only the value of each FDF cell according to the 3rd ASCII method as ASCII art.
+ */
+typedef enum t_fdf_format
+{
+	FDF_FORMAT_DECIMAL_BW,
+	FDF_FORMAT_DECIMAL_RGBA,
+	FDF_FORMAT_ASCII_A,
+	FDF_FORMAT_ASCII_B,
+	FDF_FORMAT_ASCII_C,
+	// WRITE_PNG,
+	// WRITE_JPG
+}	t_fdf_format;
+
+/**
+ * Count how many characters are there in a string.
+ * 
+ * time/space: O(n) / O(1)
+ */
+size_t	str_length(const char *str);
+
+/**
+ * Convert a string representing an integer in a given base.
+ *
+ * A leading '-' is interpreted as a negative sign.
+ * The resulting value must fit within the range of an int.
+ *
+ * time/space: O(1) / O(1)
+ *
+ * @param src the string to convert
+ * @param is_int set to false if conversion fails
+ * @param base the numeric base used for conversion
+ * @param digits maximum number of characters to convert.
+ * If digits is 0, then this function will convert every input character as string.
+ *
+ * @return converted integer, or -1 if conversion fails or overflows
+ */
+int	str_to_int(const char *src, bool *is_int, const char *base, size_t digits);
+
+/**
+ * Write an integer to a file descriptor using the specified base.
+ *
+ * The output is padded with the first character of base until it
+ * reaches digits characters.
+ *
+ * time/space: O(n) / O(1)
+ * 
+ * @param n integer to write
+ * @param fd file descriptor used for output
+ * @param base numeric base used for representation, return 0 if base is NULL
+ * @param digits minimum number of characters to write
+ *
+ * @return number of characters written
+ */
+size_t	write_int(int n, int fd, const char *base, size_t digits);
+
+/* ************************************************************************** */
 /* src/input/table/table.h */
 /* ************************************************************************** */
 

@@ -5,6 +5,8 @@
 /* src/visualize/raster/raster.h */
 /* ************************************************************************** */
 
+# include <stdlib.h>
+
 # ifndef SUNSET_WINDOW_WIDTH
 #  define SUNSET_WINDOW_WIDTH 1920
 # endif

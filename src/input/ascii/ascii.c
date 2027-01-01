@@ -55,8 +55,11 @@ int	ascii_to_int(char a, const char *dict)
 	return ((int)i);
 }
 
-// time : O(n)
-// space: O(1)
+/**
+ * Count how many characters are there in a string.
+ * 
+ * time/space: O(n) / O(1)
+ */
 size_t	str_length(const char *str)
 {
 	size_t	i;
