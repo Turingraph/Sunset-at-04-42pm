@@ -5,6 +5,7 @@
 /* src/visualize/raster/raster.h */
 /* ************************************************************************** */
 
+# include <stdbool.h>
 # include <stdlib.h>
 
 # ifndef SUNSET_WINDOW_WIDTH
