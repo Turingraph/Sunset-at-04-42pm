@@ -72,39 +72,33 @@ static size_t	get_convolve_index(size_t dim, size_t col, int i, int j)
  * status: internal helper
  *
  * @param src source FDF table
- * @param dim neighborhood matrix dimension
+ * @param dst neighborhood matrix
  * @param ix horizontal center coordinate in the source table
  * @param iy vertical center coordinate in the source table
- * @return allocated matrix or a NULL array on allocation failure
+ * @return update the neighborhood matrix dst in place.
  */
-static t_matrix	init_src_kernel_int(const t_fdf_table *src,
-	size_t dim, int ix, int iy)
+static void	init_src_kernel_int(const t_fdf_table *src,
+	t_matrix *dst, int ix, int iy)
 {
-	t_matrix	dst;
 	int			i;
 	int			j;
 
-	dst.col = dim;
-	dst.row = dim;
-	dst.arr = malloc_talk(sizeof(float) * dim * dim,
-			"convolve_fdf_table");
-	if (dst.arr == NULL)
-		return (dst);
+	if (dst->arr == NULL)
+		return ;
 	i = 0;
-	while (i <= (int)dim / 2)
+	while (i <= (int)dst->col / 2)
 	{
 		j = 0;
-		while (j <= (int)dim / 2)
+		while (j <= (int)dst->col / 2)
 		{
-			dst.arr[get_convolve_index(dim, dst.col, i, j)] = clamped(src, ix + j, iy + i);
-			dst.arr[get_convolve_index(dim, dst.col, i, -j)] = clamped(src, ix - j, iy + i);
-			dst.arr[get_convolve_index(dim, dst.col, -i, j)] = clamped(src, ix + j, iy - i);
-			dst.arr[get_convolve_index(dim, dst.col, -i, -j)] = clamped(src, ix - j, iy - i);
+			dst->arr[get_convolve_index(dst->col, dst->col, i, j)] = clamped(src, ix + j, iy + i);
+			dst->arr[get_convolve_index(dst->col, dst->col, i, -j)] = clamped(src, ix - j, iy + i);
+			dst->arr[get_convolve_index(dst->col, dst->col, -i, j)] = clamped(src, ix + j, iy - i);
+			dst->arr[get_convolve_index(dst->col, dst->col, -i, -j)] = clamped(src, ix - j, iy - i);
 			j += 1;
 		}
 		i += 1;
 	}
-	return (dst);
 }
 
 /**
@@ -131,21 +125,20 @@ static t_matrix	init_src_kernel_int(const t_fdf_table *src,
  *  The allocated neighborhood is freed before returning.
  */
 static int	convolve_unit(const t_fdf_table *src, size_t index,
-	t_matrix kernel, bool is_normal)
+	t_matrix kernel, bool is_normal, t_matrix *src_kernel)
 {
-	t_matrix	src_kernel;
 	int			output;
 	size_t		dim;
 
 	dim = kernel.col;
 	output = 0;
-	src_kernel = init_src_kernel_int(src, dim,
+	init_src_kernel_int(src, src_kernel,
 			(int)(index % src->col), (int)(index / src->col));
-	if (src_kernel.arr == NULL)
+	if (src_kernel->arr == NULL)
 		return (output);
 	if (kernel.arr != NULL)
 	{
-		output = dot_product(src_kernel.arr,
+		output = dot_product(src_kernel->arr,
 				kernel.arr, dim * dim);
 		if ((float)f_abs(f_sum(kernel.arr, dim * dim)) > 0.2 && is_normal == true)
 			output = (int)f_round(
@@ -153,10 +146,9 @@ static int	convolve_unit(const t_fdf_table *src, size_t index,
 	}
 	else if (is_normal == true && dim > 0)
 		output = (int)f_round(
-				f_sum(src_kernel.arr, dim * dim) / (float)(dim * dim));
+				f_sum(src_kernel->arr, dim * dim) / (float)(dim * dim));
 	else
-		output = (int)f_round(f_sum(src_kernel.arr, dim * dim));
-	free(src_kernel.arr);
+		output = (int)f_round(f_sum(src_kernel->arr, dim * dim));
 	return (output);
 }
 
@@ -187,6 +179,7 @@ t_fdf_table	convolve_fdf_table(const t_fdf_table *src, t_matrix kernel, bool is_
 {
 	t_fdf_table	dst;
 	size_t		i;
+	t_matrix	src_kernel;
 
 	if (src == NULL || src->arr == NULL
 		|| mul_overflow_size_t(src->col, src->row) == false
@@ -197,11 +190,18 @@ t_fdf_table	convolve_fdf_table(const t_fdf_table *src, t_matrix kernel, bool is_
 	dst = scale_dim_fdf_table(src, 1, 1);
 	if (dst.arr == NULL)
 		return (create_fdf_table(0, 0, false));
+	src_kernel = create_matrix(kernel.row, kernel.col, 1);
+	if (src_kernel.arr == NULL)
+	{
+		destroy_fdf_table(&dst);
+		return (dst);
+	}
 	i = 0;
 	while (i < src->col * src->row)
 	{
-		dst.arr[i] = convolve_unit(src, i, kernel, is_normal);
+		dst.arr[i] = convolve_unit(src, i, kernel, is_normal, &src_kernel);
 		i += 1;
 	}
+	destroy_matrix(&src_kernel);
 	return (dst);
 }

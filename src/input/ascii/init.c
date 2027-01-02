@@ -82,7 +82,7 @@ void	destroy_fdf_load_arr(t_fdf_load_arr *src)
 
 	if (src == NULL)
 		return ;
-	if (src != NULL && src->arr != NULL)
+	if (src->arr != NULL)
 	{
 		i = 0;
 		while (i < src->capacity)
