@@ -6,7 +6,9 @@
 // atoi.c
 
 int		str_to_int(const char *src, bool *is_int, const char *base, size_t digits);
+int		str_to_int10(const char *src, bool *is_int);
 size_t	write_int(int n, int fd, const char *base, size_t digits);
+size_t	write_int10(int n, int fd);
 
 // public.c
 

@@ -259,6 +259,21 @@ size_t	str_length(const char *str);
 int	str_to_int(const char *src, bool *is_int, const char *base, size_t digits);
 
 /**
+ * Convert a whole string representing an integer in a decimal base.
+ *
+ * A leading '-' is interpreted as a negative sign.
+ * The resulting value must fit within the range of an int.
+ *
+ * time/space: O(1) / O(1)
+ * 
+ * @param src the string to convert
+ * @param is_int set to false if conversion fails
+ *
+ * @return converted integer, or -1 if conversion fails or overflows
+ */
+int	str_to_int10(const char *src, bool *is_int);
+
+/**
  * Write an integer to a file descriptor using the specified base.
  *
  * The output is padded with the first character of base until it
@@ -274,6 +289,21 @@ int	str_to_int(const char *src, bool *is_int, const char *base, size_t digits);
  * @return number of characters written
  */
 size_t	write_int(int n, int fd, const char *base, size_t digits);
+
+/**
+ * Write an integer to a file descriptor using the decimal base.
+ *
+ * The output is padded with the first character of base until it
+ * reaches digits characters.
+ *
+ * time/space: O(n) / O(1)
+ * 
+ * @param n integer to write
+ * @param fd file descriptor used for output
+ *
+ * @return number of characters written
+ */
+size_t	write_int10(int n, int fd);
 
 /* ************************************************************************** */
 /* src/input/table/table.h */
