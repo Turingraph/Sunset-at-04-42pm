@@ -230,37 +230,42 @@ User can also convert `txt` file (including Figlet output), for examples `corpus
 using this code
 
 ```
-#include "sunset442pm.h"
+#include "../../include/sun42_visualize.h"
+
+// 14, 9, 15
+unsigned char	background_r = 14;//0;
+unsigned char	background_g = 9;//0;
+unsigned char	background_b = 15;//0;
 
 // time : O(1)
 // space: O(1)
-t_gradient	init_white_noise()
+t_gradient	init_background()
 {
 	t_gradient	dst;
 
 	dst.cell_channel = GRADIENT_HEIGHT;
 	dst.input_start = 0;
 	dst.input_end = 0;
-	dst.rgba_start.r = 0;
-	dst.rgba_start.g = 0;
-	dst.rgba_start.b = 0;
+	dst.rgba_start.r = background_r;
+	dst.rgba_start.g = background_g;
+	dst.rgba_start.b = background_b;
 	dst.rgba_start.a = 255;
-	dst.rgba_end.r = 0;
-	dst.rgba_end.g = 0;
-	dst.rgba_end.b = 0;
+	dst.rgba_end.r = background_r;
+	dst.rgba_end.g = background_g;
+	dst.rgba_end.b = background_b;
 	dst.rgba_end.a = 255;
 	return (dst);
 }
 
 // time : O(1)
 // space: O(1)
-t_gradient	init_ztmy_timeleft()
+t_gradient	init_ztmy_timeleft(int input_start, int input_end)
 {
 	t_gradient	dst;
 
 	dst.cell_channel = GRADIENT_RED;
-	dst.input_start = 66 * 3 / 2;
-	dst.input_end = 86 * 3 / 2;
+	dst.input_start = input_start;
+	dst.input_end = input_end;
 	dst.rgba_start.r = 72;
 	dst.rgba_start.g = 33;
 	dst.rgba_start.b = 86;
@@ -274,13 +279,13 @@ t_gradient	init_ztmy_timeleft()
 
 // time : O(1)
 // space: O(1)
-t_gradient	init_ztmy_studyme()
+t_gradient	init_ztmy_studyme(int input_end)
 {
 	t_gradient	dst;
 
 	dst.cell_channel = GRADIENT_HEIGHT;
 	dst.input_start = 0;
-	dst.input_end = 20;
+	dst.input_end = input_end;
 	dst.rgba_start.r = 66;
 	dst.rgba_start.g = 54;
 	dst.rgba_start.b = 118;
@@ -292,32 +297,43 @@ t_gradient	init_ztmy_studyme()
 	return (dst);
 }
 
+t_style_render	style = {.thickness = 1, .shape2d = SHAPE2D_RECTANGLE};
+float			scale_height = 0;//1.0 / 9.0;
+
 int	main(int len, char **str)
 {
 	t_fdf_table		table;
-	t_fdf_proj2d	output;
-	t_style_render	style;
+	t_fdf_proj2d			output;
 
 	if (len < 2)
 		return (0);
 	table = load_fdf_table(str[1], FDF_FORMAT_ASCII_A, true);
-	if (table.col * table.row == 0)
-	{
-		destroy_fdf_table(&table);
-		return (0);
-	}
-	style.thickness = 3;
-	style.shape2d = SHAPE2D_RECTANGLE;
-	paint_gradient_fdf_table(&table, init_ztmy_studyme(), true);
-	paint_gradient_fdf_table(&table, init_ztmy_timeleft(), true);
-	scale_fdf_table(&table, 1.0 / 3.0, FDF_HEIGHT);
-	paint_gradient_fdf_table(&table, init_white_noise(), true);
-	output = create_fdf_proj2d(&table, NULL, 1.0);
-	view_fdf(&output, style, rgba32_from_char(0, 0, 0, 255));
+	paint_gradient_fdf_table(&table,
+		init_ztmy_studyme(
+			fdf_table_minmax(&table, true, FDF_HEIGHT) * 3 / 2),
+		true);
+	paint_gradient_fdf_table(&table,
+		init_ztmy_timeleft(
+			(fdf_table_minmax(&table, true, FDF_HEIGHT) + 10) * 3 / 2,
+			fdf_table_minmax(&table, true, FDF_HEIGHT) * 3 / 2 + 47),
+			true);
+	paint_gradient_fdf_table(&table, init_background(), true);
+	scale_fdf_table(&table, scale_height, FDF_HEIGHT);
+	output = create_fdf_proj2d(&table, NULL, 1);
+	// output = create_fdf_proj2d(&table, complex_sin, 0.007);
+	// scale_fdf_proj2d(&output, 1, -1);
+	view_fdf_proj2d(&output, style, rgba32_from_char(background_r, background_g, background_b, 255));
 	destroy_fdf_table(&table);
 	destroy_fdf_proj2d(&output);
 	return (0);
 }
+
+/*
+valgrind --tool=callgrind ./out/fanart/zutomayo/03_view_truth_in_lie.out fanart/zutomayo/input/convolve.txt
+valgrind --leak-check=full --show-leak-kinds=all 
+./out/fanart/zutomayo/03_view_truth_in_lie.out fanart/zutomayo/input/03_sharp_edit.txt
+./out/fanart/zutomayo/03_view_truth_in_lie.out fanart/zutomayo/input/02_sharp.txt
+*/
 ```
 
 as this picture.
