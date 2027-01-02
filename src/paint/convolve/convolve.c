@@ -65,7 +65,7 @@ static size_t	get_convolve_index(size_t dim, size_t col, int i, int j)
 }
 
 /**
- * Get the neighborhood matrix from the input FDF table src based on the ix and iy position.
+ * Update the neighborhood matrix from the input FDF table src based on the ix and iy position.
  *
  * time/space: O(n^2) / O(n^2)
  *
@@ -75,7 +75,6 @@ static size_t	get_convolve_index(size_t dim, size_t col, int i, int j)
  * @param dst neighborhood matrix
  * @param ix horizontal center coordinate in the source table
  * @param iy vertical center coordinate in the source table
- * @return update the neighborhood matrix dst in place.
  */
 static void	init_src_kernel_int(const t_fdf_table *src,
 	t_matrix *dst, int ix, int iy)
@@ -118,11 +117,9 @@ static void	init_src_kernel_int(const t_fdf_table *src,
  * @param src source FDF table
  * @param index linear index of the element to convolve
  * @param kernel convolution kernel
- * @param is_normal whether to normalize the convolution result
- * @return convolved integer value
- *
- * @note Returns 0 if neighborhood allocation fails.
- *  The allocated neighborhood is freed before returning.
+ * @param is_normal whether to normalize the convolution result.
+ * @param src_kernel the buffer for update neighborhood matrix
+ * @return Returns 0 if neighborhood allocation fails. Else convolved integer value
  */
 static int	convolve_unit(const t_fdf_table *src, size_t index,
 	t_matrix kernel, bool is_normal, t_matrix *src_kernel)
