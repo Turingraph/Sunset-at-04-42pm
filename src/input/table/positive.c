@@ -67,42 +67,6 @@ void	positive_fdf_table(t_fdf_table *dst)
 }
 
 /**
- * Making all number that in an interval between minimum target number
- *  and maximum target number equal to the expected number
- *
- * time/space: O(n) / O(1)
- * 
- * status: public api
- *
- * @param dst the input t_fdf_table array
- * @param min the minimum target number
- * @param max the maximum target number
- * @param expect the expected number
- */
-void	relu_fdf_table(t_fdf_table *dst, int min, int max, int expect)
-{
-	size_t	i;
-	int		temp;
-
-	if (dst != NULL && dst->arr != NULL
-		&& mul_overflow_size_t(dst->col, dst->row) == false)
-		return ;
-	if (min > max)
-	{
-		temp = min;
-		min = max;
-		max = temp;
-	}
-	i = 0;
-	while (i < dst->col * dst->row)
-	{
-		if (min <= dst->arr[i] && dst->arr[i] <= max)
-			dst->arr[i] = expect;
-		i += 1;
-	}
-}
-
-/**
  * Convert every negative number in the t_fdf_table into its absolute value.
  *
  * time/space: O(n) / O(1)

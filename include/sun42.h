@@ -427,6 +427,20 @@ void	positive_fdf_table(t_fdf_table *dst);
 void	relu_fdf_table(t_fdf_table *dst, int min, int max, int expect);
 
 /**
+ * Clamp every element of the selected FDF table channel to the interval
+ * between 0 to DICT_ASCII_LENGTH - 1.
+ * RGBA channel bounds are restricted to the range [0, 255].
+ *
+ * time/space: O(n) / O(1)
+ *
+ * @param dst FDF table to modify
+ * @param input_min lower interval bound
+ * @param input_max upper interval bound
+ * @param channel channel to clamp (height or RGBA)
+ */
+void	bound_fdf_table(t_fdf_table *dst, t_fdf_channel channel);
+
+/**
  * Scale an FDF table by duplicating its rows and columns.
  *
  * time/space: O(n^4)

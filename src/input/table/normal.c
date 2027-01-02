@@ -115,3 +115,59 @@ void	copy_fdf_table_channel(t_fdf_table *dst, t_fdf_table *src,
 		i += 1;
 	}
 }
+
+
+/**
+ * Making all number that in an interval between minimum target number
+ *  and maximum target number equal to the expected number
+ *
+ * time/space: O(n) / O(1)
+ * 
+ * status: public api
+ *
+ * @param dst the input t_fdf_table array
+ * @param min the minimum target number
+ * @param max the maximum target number
+ * @param expect the expected number
+ */
+void	relu_fdf_table(t_fdf_table *dst, int min, int max, int expect)
+{
+	size_t	i;
+	int		temp;
+
+	if (dst != NULL && dst->arr != NULL
+		&& mul_overflow_size_t(dst->col, dst->row) == false)
+		return ;
+	if (min > max)
+	{
+		temp = min;
+		min = max;
+		max = temp;
+	}
+	i = 0;
+	while (i < dst->col * dst->row)
+	{
+		if (min <= dst->arr[i] && dst->arr[i] <= max)
+			dst->arr[i] = expect;
+		i += 1;
+	}
+}
+
+/**
+ * Clamp every element of the selected FDF table channel to the interval
+ * between 0 to DICT_ASCII_LENGTH - 1.
+ * RGBA channel bounds are restricted to the range [0, 255].
+ *
+ * time/space: O(n) / O(1)
+ *
+ * status: public api
+ *
+ * @param dst FDF table to modify
+ * @param input_min lower interval bound
+ * @param input_max upper interval bound
+ * @param channel channel to clamp (height or RGBA)
+ */
+void	bound_fdf_table(t_fdf_table *dst, t_fdf_channel channel)
+{
+	interval_fdf_table(dst, 0, DICT_ASCII_LENGTH - 1, channel);
+}

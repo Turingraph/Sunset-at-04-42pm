@@ -32,13 +32,14 @@ void			interval_fdf_table(t_fdf_table *dst, int input_min, int input_max,
 					t_fdf_channel channel);
 void			copy_fdf_table_channel(t_fdf_table *dst, t_fdf_table *src,
 					t_fdf_channel dst_channel, t_fdf_channel src_channel);
+void			relu_fdf_table(t_fdf_table *dst, int min, int max, int expect);
+void			bound_fdf_table(t_fdf_table *dst, t_fdf_channel channel);
 
 // positive.c
 
 int				fdf_table_minmax(const t_fdf_table *dst,
 					bool is_max, t_fdf_channel channel);
 void			positive_fdf_table(t_fdf_table *dst);
-void			relu_fdf_table(t_fdf_table *dst, int min, int max, int expect);
 void			abs_fdf_table(t_fdf_table *dst);
 void			bool_fdf_table(t_fdf_table *dst, bool only_positive);
 
